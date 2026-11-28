@@ -1,13 +1,6 @@
 name: Publish navigation
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'Navigation Menu/index.html'
-      - 'Navigation Menu/config.json'
-      - '.github/scripts/build-navigation.cjs'
-      - '.github/workflows/navigation-pages.yml'
   workflow_dispatch:
 
 permissions:
