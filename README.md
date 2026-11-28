@@ -1,6 +1,6 @@
-# 🐺 我的导航
+# Navigation
 
-常用网站导航页，支持分类、搜索和拖动排序。
+个人网站导航页。
 
 网页地址：[https://qiqx-wolf.github.io/navigation/](https://qiqx-wolf.github.io/navigation/)
 
