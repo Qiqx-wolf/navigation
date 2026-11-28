@@ -1,0 +1,251 @@
+{
+  "exportedAt": "2026-11-28T06:58:08.164Z",
+  "version": 5,
+  "categories": [
+    {
+      "id": "learning",
+      "name": "学习与社区",
+      "parent": null
+    },
+    {
+      "id": "id-49dec680-a40d-4e85-a259-c5d51da21aea",
+      "name": "工具",
+      "parent": null
+    },
+    {
+      "id": "learning-tools",
+      "name": "学习工具",
+      "parent": "learning"
+    },
+    {
+      "id": "ai",
+      "name": "AI 助手",
+      "parent": null
+    },
+    {
+      "id": "community",
+      "name": "社区平台",
+      "parent": "learning"
+    },
+    {
+      "id": "overseas",
+      "name": "网络与 VPN",
+      "parent": "id-49dec680-a40d-4e85-a259-c5d51da21aea"
+    },
+    {
+      "id": "sms",
+      "name": "接码平台",
+      "parent": "id-49dec680-a40d-4e85-a259-c5d51da21aea"
+    },
+    {
+      "id": "email",
+      "name": "邮箱",
+      "parent": "id-49dec680-a40d-4e85-a259-c5d51da21aea"
+    },
+    {
+      "id": "research",
+      "name": "论文检索与写作",
+      "parent": null
+    },
+    {
+      "id": "translation",
+      "name": "翻译",
+      "parent": "id-49dec680-a40d-4e85-a259-c5d51da21aea"
+    }
+  ],
+  "sites": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "category": "ai",
+      "pinned": true
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "url": "https://gemini.google.com/",
+      "category": "ai",
+      "pinned": true
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "url": "https://chat.deepseek.com/",
+      "category": "ai",
+      "pinned": false
+    },
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "url": "https://www.doubao.com/",
+      "category": "ai",
+      "pinned": true
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "url": "https://grok.com/",
+      "category": "ai",
+      "pinned": false
+    },
+    {
+      "id": "googleaccount",
+      "name": "Google 账号",
+      "url": "https://myaccount.google.com/",
+      "category": "community",
+      "pinned": true
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/",
+      "category": "community",
+      "pinned": false
+    },
+    {
+      "id": "overleaf",
+      "name": "Overleaf",
+      "url": "https://cn.overleaf.com/",
+      "category": "research",
+      "pinned": false
+    },
+    {
+      "id": "cnki",
+      "name": "中国知网",
+      "url": "https://www.cnki.net/",
+      "category": "research",
+      "pinned": false
+    },
+    {
+      "id": "scihub",
+      "name": "Science Hub",
+      "url": "https://www.tesble.com/",
+      "category": "research",
+      "pinned": false
+    },
+    {
+      "id": "wos",
+      "name": "Web of Science",
+      "url": "https://webofscience.clarivate.cn/",
+      "category": "research",
+      "pinned": false
+    },
+    {
+      "id": "searchx",
+      "name": "SearchX 学术搜索",
+      "url": "https://xs.essclick.com/",
+      "category": "research",
+      "pinned": false
+    },
+    {
+      "id": "deepl",
+      "name": "DeepL 翻译",
+      "url": "https://www.deepl.com/",
+      "category": "translation",
+      "pinned": false
+    },
+    {
+      "id": "csdn",
+      "name": "CSDN",
+      "url": "https://www.csdn.net/",
+      "category": "learning-tools",
+      "pinned": false
+    },
+    {
+      "id": "bilibili",
+      "name": "哔哩哔哩",
+      "url": "https://www.bilibili.com/",
+      "category": "community",
+      "pinned": true
+    },
+    {
+      "id": "lcsc",
+      "name": "立创商城",
+      "url": "https://www.szlcsc.com/",
+      "category": "learning-tools",
+      "pinned": true
+    },
+    {
+      "id": "semiee",
+      "name": "半导小芯",
+      "url": "https://www.semiee.com/",
+      "category": "learning-tools",
+      "pinned": true
+    },
+    {
+      "id": "ikuuu",
+      "name": "iKuuu VPN",
+      "url": "https://ikuuu.top/",
+      "category": "overseas",
+      "pinned": false
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "小红书",
+      "url": "https://www.xiaohongshu.com/",
+      "category": "community",
+      "pinned": true
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "url": "https://mail.google.com/",
+      "category": "email",
+      "pinned": false
+    },
+    {
+      "id": "xfltd",
+      "name": "XFLTD",
+      "url": "https://www.xfltd.org/",
+      "category": "overseas",
+      "pinned": false
+    },
+    {
+      "id": "yfjc",
+      "name": "一分机场",
+      "url": "https://login.yfjc.xyz/",
+      "category": "overseas",
+      "pinned": false
+    },
+    {
+      "id": "ping0",
+      "name": "IP 查询 · Ping0",
+      "url": "https://www.ping0.cc/",
+      "category": "overseas",
+      "pinned": false
+    },
+    {
+      "id": "5sim",
+      "name": "5SIM",
+      "url": "https://5sim.net/",
+      "category": "sms",
+      "pinned": false
+    },
+    {
+      "id": "qqmail",
+      "name": "QQ 邮箱",
+      "url": "https://mail.qq.com/",
+      "category": "email",
+      "pinned": false
+    }
+  ],
+  "pinnedOrder": [
+    "bilibili",
+    "xiaohongshu",
+    "lcsc",
+    "semiee",
+    "chatgpt",
+    "doubao",
+    "gemini",
+    "googleaccount"
+  ],
+  "preferences": {
+    "title": "我的导航",
+    "engine": "baidu",
+    "density": "comfortable",
+    "columns": "auto",
+    "showDomains": true,
+    "shortcut": true
+  }
+}
