@@ -58,6 +58,11 @@ body{background:radial-gradient(ellipse at 0 0,#e2efd4 0,transparent 42%),radial
 @media(max-width:760px){.pinned-section .favorite-content{grid-template-columns:minmax(0,1fr);gap:15px}.favorite-content>.grid:not(.fixed-columns){grid-template-columns:repeat(3,minmax(0,1fr))}.favorite-spotlight{grid-row:1;border:0;padding:0}.favorite-spotlight .site-link{flex-direction:row;justify-content:flex-start;text-align:left;min-height:98px;padding:19px 22px;gap:20px}.favorite-spotlight .site-info{align-items:flex-start;max-width:calc(100% - 80px)}.favorite-spotlight .site-icon{width:46px;height:46px;border-radius:13px}.favorite-spotlight .site-icon img{width:33px;height:33px}.favorite-content.feature-only{grid-template-columns:minmax(0,1fr)}.favorite-content.feature-only .site-link{min-height:98px}}
 @media(max-width:620px){.pinned-section .favorite-content{gap:13px}.favorite-content>.grid:not(.fixed-columns){grid-template-columns:repeat(2,minmax(0,1fr))}.favorite-spotlight .site-link{padding:17px 20px;min-height:94px}.favorite-spotlight .site-name{font-size:16px}}
 </style>
+<style id="nav-backup-ui">
+.backup-card--previous{margin-top:24px;background:#f7faf3;border-color:#d5e3cd}
+.backup-card .backup-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.backup-card .backup-actions .btn{margin:0}
+</style>
 </head>
 <body>
 <noscript><div class="noscript">请在 Edge 中启用 JavaScript，以使用网站管理和搜索功能。</div></noscript>
@@ -461,20 +466,34 @@ body{background:radial-gradient(ellipse at 0 0,#e2efd4 0,transparent 42%),radial
  }
  function downloadConfig(data,prefix){const contents=JSON.stringify(Object.assign({exportedAt:new Date().toISOString()},data),null,2),blob=new Blob([contents],{type:"application/json;charset=utf-8"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download=prefix+"-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);toast("配置已导出，请保留下载的 JSON 文件");}
  function exportData(){downloadConfig(state,"navigation-backup");}
- function exportPrevious(){const backup=publishedStore.previousBackup();if(backup)downloadConfig(backup.data,"navigation-before-update");else toast("当前没有发布更新前的个人备份");}
+ function exportPrevious(){const backup=publishedStore.previousBackup();if(backup)downloadConfig(backup.data,"navigation-before-update");else toast("暂无更新前的配置");}
+ function restorePrevious(){
+  const backup=publishedStore.previousBackup();
+  if(!backup){toast("暂无更新前的配置");return;}
+  const next=C.upgradeSavedData(backup.data);
+  confirmAction("恢复更新前配置","将用更新前的 "+next.sites.length+" 个网站、分类、排序和设置替换当前配置。建议先导出当前配置。","确认恢复",function(){
+   state=next;persist();$("search-engine").value=state.preferences.engine;searchMode="web";$("search-input").value="";updateSearch();render();renderSettings();toast("已恢复更新前配置");
+  });
+ }
  function renderBackup(){
-  const out=heading("备份恢复","公共名单随发布配置更新。本机添加、删除和排序会保留到下一次发布配置更新，更新前的个人修改会自动备份。");
-  const previous=publishedStore.previousBackup();if(previous){const card=el("div","backup-card");card.append(el("h3","","发布更新前的个人配置"),el("p","description","保留了最近一次需要备份的个人名单。可以导出保存，再通过下面的导入功能按需恢复。"),button("导出更新前的备份","download","export-previous"));out.append(card);}
-  const exportCard=el("div","backup-card");exportCard.append(el("h3","","导出配置"),el("p","description","包含网站、分类、常用设置、排序和外观偏好。"),button("导出 JSON 备份","download","export"));out.append(exportCard);
-  const importCard=el("div","backup-card");importCard.append(el("h3","","导入配置"),el("p","description","选择之前从本导航页导出的 JSON 文件。"),el("div","",undefined));
-  const mergeLabel=el("label","checkbox"),merge=el("input");merge.type="radio";merge.name="import-mode";merge.value="merge";merge.checked=true;mergeLabel.append(merge,document.createTextNode("合并到现有网站（相同网址不重复添加）"));
-  const replaceLabel=el("label","checkbox"),replace=el("input");replace.type="radio";replace.name="import-mode";replace.value="replace";replaceLabel.append(replace,document.createTextNode("完整恢复备份（替换当前网站和设置）"));
-  const file=el("input");file.type="file";file.accept=".json,application/json";file.id="import-file";file.hidden=true;file.addEventListener("change",importData);importCard.append(mergeLabel,replaceLabel,button("选择配置文件","upload","import"),file);out.append(importCard);
-  const reset=el("div","settings-block"),resetRow=el("div","setting-row"),text=el("div");text.append(el("strong","","恢复发布配置"),el("p","","恢复到当前公开发布的网站名单和设置。建议先导出本机修改。"));resetRow.append(text,button("恢复发布配置",null,"reset",null,"small danger"));reset.append(resetRow);out.append(reset,el("p","settings-note","想更新所有人看到的名单：导出 JSON，在 GitHub 中替换 Navigation Menu/config.json，提交后等待自动发布完成。"));
+  const out=heading("备份恢复","导出当前配置、导入 JSON，或恢复更新前的个人配置。");
+  const exportCard=el("section","backup-card");exportCard.setAttribute("aria-label","导出当前配置");
+  exportCard.append(el("h3","","导出当前配置"),el("p","description","保存当前正在使用的网站、分类、排序和设置。"),button("导出当前配置","download","export",null,"primary"));out.append(exportCard);
+  function addImportCard(title,description,mode,label){
+   const card=el("section","backup-card");card.setAttribute("aria-label",title);
+   const file=el("input");file.type="file";file.accept=".json,application/json";file.id="import-"+mode+"-file";file.dataset.importMode=mode;file.hidden=true;file.addEventListener("change",importData);
+   card.append(el("h3","",title),el("p","description",description),button(label,"upload","import-"+mode),file);out.append(card);
+  }
+  addImportCard("合并导入","将 JSON 中的网站补充到当前名单，相同网址不重复添加，保留当前偏好设置。","merge","选择 JSON 并合并");
+  addImportCard("完整替换","用 JSON 完整替换当前网站、分类、排序和设置。建议先导出当前配置。","replace","选择 JSON 并替换");
+  const previous=publishedStore.previousBackup(),previousCard=el("section","backup-card backup-card--previous"),actions=el("div","backup-actions");previousCard.setAttribute("aria-label","更新前的配置");
+  previousCard.append(el("h3","","更新前的配置"),el("p","description",previous?"可导出保存，或直接恢复更新前的网站、分类、排序和设置。":"暂无更新前的配置；有备份时可在这里导出或恢复。"));
+  const exportButton=button("导出更新前配置","download","export-previous"),restoreButton=button("恢复更新前配置",null,"restore-previous");exportButton.disabled=!previous;restoreButton.disabled=!previous;actions.append(exportButton,restoreButton);previousCard.append(actions);out.append(previousCard);
+  const reset=el("div","settings-block"),resetRow=el("div","setting-row"),text=el("div");text.append(el("strong","","恢复发布配置"),el("p","","恢复到当前公开发布的网站名单和设置。建议先导出本机修改。"));resetRow.append(text,button("恢复发布配置",null,"reset",null,"small danger"));reset.append(resetRow);out.append(reset,el("p","settings-note","想更新所有人看到的名单：导出 JSON，替换 GitHub 上的 Navigation Menu/config.json，再手动运行 Publish navigation。"));
  }
  async function importData(event){
-  const input=event.target,file=input.files&&input.files[0];if(!file)return;
-  try{if(file.size>2000000)throw new Error("配置文件过大，请选择小于 2 MB 的 JSON 文件。");const incoming=C.upgradeSavedData(JSON.parse(await file.text())),mode=document.querySelector('input[name="import-mode"]:checked').value,next=mode==="merge"?C.mergeData(state,incoming):incoming;
+  const input=event.target,file=input.files&&input.files[0];if(!file)return;const mode=input.dataset.importMode;if(mode!=="merge"&&mode!=="replace"){input.value="";toast("请通过对应的导入按钮选择配置文件");return;}
+  try{if(file.size>2000000)throw new Error("配置文件过大，请选择小于 2 MB 的 JSON 文件。");const incoming=C.upgradeSavedData(JSON.parse(await file.text())),next=mode==="merge"?C.mergeData(state,incoming):incoming;
    confirmAction(mode==="merge"?"合并网站":"恢复备份",mode==="merge"?"将导入备份中的网站，已有网址不重复添加。现有偏好设置保持不变。":"将用备份中的 "+next.sites.length+" 个网站和设置替换当前配置。","确认导入",function(){state=next;persist();$("search-engine").value=state.preferences.engine;updateSearch();render();renderSettings();toast("配置导入完成");});
   }catch(e){toast(e instanceof SyntaxError?"文件不是有效的 JSON，请选择导航页导出的备份。":e.message);}finally{input.value="";}
  }
@@ -520,7 +539,7 @@ body{background:radial-gradient(ellipse at 0 0,#e2efd4 0,transparent 42%),radial
    "add-child-category":function(){openCategory(null,id);},"expand-categories":function(){C.roots(state).forEach(function(c){expandedCategories.add(c.id);});renderSettings();},"collapse-categories":function(){expandedCategories.clear();renderSettings();},
    "pin-site":function(){const site=state.sites.find(function(s){return s.id===id;});if(site){site.pinned=!site.pinned;persist();render();renderManageList();}},
    "up-site":function(){moveSite(id,-1);},"down-site":function(){moveSite(id,1);},"up-category":function(){moveCategory(id,-1);},"down-category":function(){moveCategory(id,1);},
-   "edit-category":function(){openCategory(id);},"delete-category":function(){deleteCategory(id);},"export":exportData,"export-previous":exportPrevious,"import":function(){$("import-file").click();},
+   "edit-category":function(){openCategory(id);},"delete-category":function(){deleteCategory(id);},"export":exportData,"export-previous":exportPrevious,"restore-previous":restorePrevious,"import-merge":function(){$("import-merge-file").click();},"import-replace":function(){$("import-replace-file").click();},
    "reset":function(){confirmAction("恢复发布配置","将恢复当前发布的 "+C.defaults().sites.length+" 个网站、分类和偏好。本机自定义配置会被替换；建议先导出备份。","恢复",function(){state=C.defaults();persist();$("search-engine").value=state.preferences.engine;searchMode="web";$("search-input").value="";updateSearch();render();renderSettings();toast("已恢复发布配置");});}
   };if(actions[action])actions[action]();
  });
